@@ -1,32 +1,57 @@
-# TaskManager API
+# Introduction
+The Stripe Balance API endpoint allows you to retrieve the current balance of your Stripe account. The balance includes both available and pending amounts, broken down by currency. This information is useful for tracking the financial state of your Stripe account and understanding which funds are ready for payout.
 
-## Introduction
-The TaskManger API allows users to create, retrieve, update and delete tasks. It is designed for task management applications, providing endpoints to manage the tasks efficiently. 
-### Base URL
-https://api.taskmanager.com/v1
-### Authentication
-API uses Bearer Token Authentication. Every request must include an Authorization header with a valid token.
-### Data Format
-The API accepts and returns data in JSON format.
-### Rate Limits
-Users can make up to 100 requests per minute.
+# Accessing the Stripe API
+To interact with the Stripe API, use the following Base URL: https://api.stripe.com
 
-## Authentication
-* A valid token is required  in the Authorisation header of each request.
-* The token must be prefixed with "Bearer" followed by a space.
-* To obtain a token, users must first log in by sending a POST request to https://api.taskmanager.com/v1/auth/login.
-* The request must be in JSON format with an email and password.
-* If the credentials are correct, the response will contain a token and an expiration time of 3600 seconds.
-## Example Request Body
+# Authentication
+A bearer token API Key is required for authentication. The token can be obtained from: https://dashboard.stripe.com/apikeys.
+To include the key in your request, add the following header:
+```
+Bearer **YOUR_API_KEY**.
+```
+Make sure to replace 'YOUR_API_KEY' with your actual API Key.
+
+# Balance
+* **{{baseUrl}}/v1/balance**
+The Balance function allows users to view their credit card balance using the **GET** operation.
+
+## Request Example
+**GET** https://api.stripe.com/v1/balance Authorization: Bearer YOUR_API_KEY
+
+### Response Example
+A successful response will return a JSON object containing the account's balance information. The example below shows a typical response:
+```json
 {
-  "email": "user@example.com",
-  "password": "yourpassword"
+  "object": "balance",
+  "available": [
+    {
+      "amount": 0,
+      "currency": "gbp",
+      "source_types": {
+        "card": 0
+      }
+    }
+  ],
+  "livemode": false,
+  "pending": [
+    {
+      "amount": 0,
+      "currency": "gbp",
+      "source_types": {
+        "card": 0
+      }
+    }
+  ]
 }
-## Example Response
-{
-  "token": "your_access_token",
-  "expires_in": 3600
-}
+```
+# Response Codes
+* 200: The request was successful, and the balance information was retrieved.
+* 400: The request was invalid. This could happen if there’s an issue with the format or parameters.
+
+# Parameters
+The balance endpoint does not require any parameters.
+
 
 
 
